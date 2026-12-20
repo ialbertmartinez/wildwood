@@ -1,0 +1,587 @@
+@import url("https://use.typekit.net/ked4jph.css");
+:root {
+	font-size: 16px;
+	font-family: "early-sans-variable", sans-serif;
+	font-variation-settings: "wght" 300;
+}
+.mb-4 {
+	margin-block: 1.5rem;
+}
+.card mb-4 {
+	max-height: 12.5rem;
+	overflow: scroll;
+	padding-bottom: 10px;
+}
+
+/*------- GLOBAL RESET & RESPONSIVE BOX SIZING -------*/
+* {
+	margin: 0;
+	padding: 0;
+	border: none;
+	list-style: none;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: "early-sans-variable", sans-serif;
+	color: #000;
+	font-size: 1.125rem;
+	line-height: 1.24;
+	overflow-y: scroll;
+	background-blend-mode: overlay;
+	background: url("./images/sprinkles.png") repeat, #d7d0cd;
+	background-size: cover;
+	/* Removed fixed min-width so phones can scale it */
+}
+
+a,
+a:link {
+	outline: none;
+	text-decoration: none;
+	color: #7c3dc2;
+	font-weight: bold;
+}
+a:hover {
+	color: #a160e9;
+}
+
+img {
+	max-width: 100%; /* Global safety rule: images never break out of their box */
+	height: auto;
+}
+
+hr {
+	height: 2px;
+	width: 25%;
+	display: block;
+	border: none;
+	background: white;
+	margin-inline: auto;
+}
+/*------- CONTENT BACKGROUND & CONTAINERS -------*/
+#wrapper .footer-bg {
+	/* Added a class just in case to target that bottom strip cleanly */
+	width: 100%;
+	height: 220px;
+	background: url("./images/bg-footer.png") repeat-x;
+	position: absolute;
+	bottom: 0;
+}
+
+#home-content {
+	display: flex;
+	flex-flow: column nowrap;
+	justify-content: center;
+	align-items: center;
+	align-content: center;
+	gap: 2.5rem;
+}
+.content-box {
+	width: 100%;
+	max-width: 960px;
+	background: transparent;
+	margin: 80px auto 0; /* Centers horizontally, pushes down 80px from top */
+	padding: 6px;
+	position: relative;
+	z-index: 2;
+}
+
+.content {
+	width: 100%;
+	background: #d7d0cd url("./images/sprinkles.png") repeat center;
+	background-size: auto;
+	background-position: center;
+	padding: 20px;
+}
+
+/*------- HEADER & NAVBAR -------*/
+#header {
+	width: 100%;
+	margin: 0;
+}
+
+.header {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	align-content: center;
+}
+
+/* NAVBAR */
+#home-link {
+	color: #fff;
+	margin: 0 0 0 136px;
+	position: relative;
+	z-index: 4;
+}
+
+#logo {
+	display: block;
+	width: 100%;
+	max-width: 100px;
+	height: auto;
+	background-size: contain; /* Prevents logo from clipping on small screens */
+}
+
+.navbar-nav {
+	justify-content: center;
+	align-items: center;
+	align-content: center;
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+}
+.bg-body-tertiary {
+	background: linear-gradient(to bottom, #1c101e, #1c101ea8 80%, #1c101e);
+	background-color: #1c101e;
+	padding: 0;
+	margin: 0;
+	box-shadow: 0 0 10px 1px #34195188;
+}
+
+.navbar-toggler:not(.collapsed) ~ .navbar-collapse .navbar-nav {
+	padding-left: 1rem;
+}
+
+.navbar-brand {
+	margin-left: 1.125rem;
+}
+
+.nav-link,
+.nav-link:link {
+	display: block;
+	font-family: inherit;
+	color: #efefefc9;
+	font-size: 0.8rem;
+	font-variation-settings: "wght" 400;
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+	line-height: 2;
+	padding: 1rem 0.25rem;
+}
+.nav-link.active {
+	background: rgba(255, 255, 255, 0.1);
+	border-bottom: 1px solid #efefef;
+	font-variation-settings: "wght" 700;
+}
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link.show {
+	font-weight: bold;
+}
+.nav-link:hover {
+	color: #ffffff;
+}
+
+#menu {
+	width: 100%;
+	background: #1c101e;
+	/* margin: 190px 0 0; */
+	border-bottom: #3c2951 solid 6px;
+	display: flex; /* Modern flexbox for the menu */
+	flex-wrap: wrap; /* Allows menu items to wrap to a second line on phones */
+	justify-content: center;
+}
+
+#menu li {
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 0.0625rem;
+}
+
+#menu a {
+	display: block;
+	color: #fff;
+	padding: 15px 10px;
+}
+
+#menu a:hover {
+	color: #c090f4;
+}
+#menu span {
+	display: block;
+	padding: 2px 8px;
+}
+
+/*------- FOOTER -------*/
+#footer {
+	height: 200px;
+	min-width: 100%;
+	max-width: 898px;
+	margin: 20px auto 0; /* Centers the footer */
+	/* margin-bottom: 0; */
+	padding: 20px 6px 0;
+	position: relative;
+	z-index: 3;
+
+	display: flex;
+	flex-flow: row wrap;
+	justify-content: center;
+	align-items: center;
+	align-content: center;
+	gap: 1rem;
+
+	text-align: center; /* Centered instead of right-aligned for better mobile UX */
+	font-size: 11px;
+	letter-spacing: 1px; /* min-width: 100%; */
+	color: #fff;
+	background: #242424;
+}
+
+#foooter,
+#footer p:last-child {
+	min-width: 100%;
+}
+#footer p:last-child,
+#footer p:last-child a:link {
+	color: rgba(255, 255, 255, 0.85);
+	margin-top: 2rem;
+}
+#footer a,
+#footer p {
+	color: #fff;
+}
+#footer a:hover {
+	color: #bbb;
+}
+
+/*------- TEXT -------*/
+h1,
+h2,
+h3 {
+	font-family: "kelvingrove", serif;
+	font-weight: 600;
+	font-style: normal;
+	text-align: center;
+}
+
+h1 {
+	text-transform: uppercase;
+	font-size: 3rem;
+	text-align: center;
+	color: rgba(0, 0, 0, 0.8);
+	letter-spacing: -0.9px;
+	margin-top: 2rem;
+	word-wrap: break-word;
+}
+h3 {
+	/* font-weight: 300; */
+	color: #7447a6;
+}
+#home-header {
+	font-size: 2.5rem;
+	font-variation-settings: "wght" 300;
+	letter-spacing: -0.0625rem;
+	color: #3e250b;
+	text-align: center;
+	margin-bottom: 10px;
+}
+
+h1.page-header {
+	font-size: 3.5rem;
+}
+
+.page-header.light {
+	color: #d7d0cd;
+}
+
+.intro {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	min-height: 100vh;
+}
+.intro p {
+	text-shadow: 0 0 4px 1px rgba(0, 0, 0, 0.9);
+	max-width: 37ch;
+	line-height: 1.5;
+	font-size: 2.25rem;
+	font-family: "kobenhavn", serif;
+	font-weight: 400;
+	font-style: italic;
+	margin-top: -24rem;
+	padding-top: 0;
+	color: #44342e;
+}
+
+.card-title {
+	line-height: 2;
+	margin-bottom: 0.5rem;
+	text-align: left;
+}
+.card-subtitle {
+	font-family: "Unna", serif;
+	font-weight: 400;
+	font-style: italic;
+}
+
+.text-bold {
+	font-weight: bold;
+}
+.redbold {
+	color: red;
+	font-weight: bold;
+}
+
+/* custom visual divider */
+.news-spacing {
+	width: 100%;
+	display: block;
+	height: 2px;
+	margin: 2em 0;
+	background-color: rgba(50, 36, 46, 1);
+}
+
+/*------- IMAGES -------*/
+.featured-img {
+	border: 8px ridged #3c2951;
+}
+
+.image-border-3px {
+	border-radius: 4px;
+}
+
+/* max-width for responsiveness + max at desired size */
+.image-width-200px {
+	max-width: 200px;
+	width: 100%;
+}
+.image-width-300px {
+	max-width: 300px;
+	width: 100%;
+}
+.image-width-400px {
+	max-width: 400px;
+	width: 100%;
+}
+.image-width-500px {
+	max-width: 500px;
+	width: 100%;
+}
+
+/*------- MODERN SALES LAYOUT (FLEXBOX) -------*/
+#horse-listings,
+#horse-listings-sold {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(300px, 1fr));
+}
+.col-md-6 {
+	display: flex;
+	flex-direction: column;
+	padding-left: 10px;
+}
+
+.col-l {
+	justify-content: center;
+	align-items: center;
+}
+
+.horse-cards {
+	display: flex;
+	flex-flow: row wrap;
+}
+
+.horse-card {
+	display: flex;
+	background: #efefef;
+	gap: 16px;
+}
+
+.card-image-wrapper {
+	max-width: 300px;
+}
+
+.card-info {
+	padding: 20px;
+}
+
+.card-body {
+	padding-bottom: 20px;
+	max-height: 12.5rem;
+	overflow: scroll;
+}
+
+#news-container .card-body {
+	max-height: none;
+	overflow: visible;
+}
+#news-container .card-body .card-text {
+	background: none;
+}
+.card-text {
+	line-height: 1.5;
+	font-family: "Early Sans Variable", sans-serif;
+}
+
+/* CARD BUTTONS */
+#horse-listings .card-footer.bg-white.border-0.pb-4,
+#horse-listings-sold .card-footer.bg-white.border-0.pb-4 {
+	margin-top: 40px;
+	max-width: 100%;
+	display: flex;
+}
+
+.card div.card-footer {
+	/* box-sizing: border-box; */
+	display: flex;
+	padding: 0;
+	margin: 0;
+	/* justify-content: center; */
+	/* align-items: center; */
+	width: 100%;
+	/* border: 1px solid #7c3dc2; */
+	/* flex: 1; */
+}
+
+#horse-listings .card.container.card-footer .card-link {
+	/* display: block; */
+	/* width: 100%; */
+	line-height: 2;
+	font-weight: Bold;
+	font-size: 1rem;
+	letter-spacing: 0.2px;
+	padding: 0.25rem 1rem;
+	transition: background 0.5s ease;
+	text-align: center;
+	color: #44342e;
+	/* border: 1px solid #44342e; */
+	border-radius: 0.25rem;
+	flex: 1;
+}
+
+.card-footer .card-link:hover {
+	background: #44342e;
+	color: #d7d0cd;
+	transition: background 0.5s ease;
+}
+.alert-primary {
+	--bs-alert-color: #20c997;
+	--bs-alert-bg: #ddfff5;
+	--bs-alert-border-color: #94ffdf;
+}
+.horse-image {
+	flex: 0 0 36%;
+	max-width: 36%;
+}
+.horse-details {
+	flex: 1;
+	min-width: 0;
+}
+
+.horse-details p {
+	margin: 0 0 10px 0;
+	line-height: 1.5;
+}
+
+.horse-details h3 {
+	margin-top: 0;
+	margin-bottom: 5px;
+	font-size: 1.4em;
+}
+
+/* HORSE PHOTO GALLERY */
+.horse-photo-gallery {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px;
+	justify-content: center;
+	align-items: center;
+	align-content: center;
+}
+
+.horse-photo-gallery img {
+	flex: 1 1 calc(33.333% - 32px);
+	max-width: 500px;
+	min-width: calc(33.333% - 32px);
+	height: auto;
+}
+
+/*------- MOBILE ADJUSTMENTS -------*/
+@media screen and (max-width: 768px) {
+	/* Stack the horse sales listings */
+	.horse-listing {
+		flex-direction: column;
+		gap: 15px;
+		border-bottom: 2px solid rgba(50, 36, 46, 0.2);
+		padding-bottom: 30px;
+	}
+
+	.horse-image {
+		flex: 0 0 100%;
+		max-width: 100%;
+		text-align: center;
+	}
+
+	/* Make the content box hug the edges of the phone */
+	.content-box {
+		margin-top: 20px;
+		padding: 0;
+	}
+
+	/* Adjust header for small screens */
+	#menu {
+		margin-top: 250px;
+	}
+	#logo {
+		max-width: 90%;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	#home-link {
+		margin-left: 20px;
+	}
+	.col-r {
+		justify-content: left;
+		align-items: left;
+	}
+	.rounded-start {
+		border-top-left-radius: 0;
+		border-bottom-left-radius: 0;
+	}
+	#container .card .col-l .horse-img {
+		border-top-left-radius: 0;
+		border-top-right-radius: 0;
+	}
+	.horse-photo-gallery {
+		flex-direction: column;
+	}
+
+	.horse-photo-gallery img {
+		flex-shrink: 0;
+		min-width: 200px;
+		height: auto;
+	}
+}
+
+@media screen and (max-width: 500px) {
+	.horse-card {
+		flex-direction: column;
+	}
+}
+
+@media screen and (max-width: 380px) {
+	.card div.card-footer {
+		flex-direction: column;
+	}
+	/* .card-footer .card-link {
+		width: 100%;
+	} */
+}
+
+@media (max-width: 374px) {
+	.card div.card-footer {
+		flex-direction: column;
+		align-items: stretch;
+		min-width: 100%;
+		row-gap: 16px;
+		margin: 0;
+		width: 100%;
+	}
+	.card-footer .card-link {
+		/*		display: block;*/
+		width: 100%;
+		margin-inline: 0;
+		padding-inline: 5px;
+	}
+}
