@@ -1,16 +1,13 @@
 @import url("https://use.typekit.net/ked4jph.css");
 :root {
-	font-size: 16px;
+	font-size: 16px; /* default font size */
 	font-family: "early-sans-variable", sans-serif;
 	font-variation-settings: "wght" 300;
 }
-.mb-4 {
-	margin-block: 1.5rem;
-}
-.card mb-4 {
-	max-height: 12.5rem;
-	overflow: scroll;
-	padding-bottom: 10px;
+
+html {
+	height: 100%;
+	font-size: 62.5%; /* 1rem = ~10px 1.6rem = ~16px when default is 16px */
 }
 
 /*------- GLOBAL RESET & RESPONSIVE BOX SIZING -------*/
@@ -24,10 +21,10 @@
 
 body {
 	font-family: "early-sans-variable", sans-serif;
-	color: #000;
-	font-size: 1.125rem;
-	line-height: 1.24;
-	overflow-y: scroll;
+	color: rgb(39, 50, 24);
+	font-size: 1.6rem;
+	line-height: 1.5;
+	/* overflow-y: scroll; */
 	background-blend-mode: overlay;
 	background: url("./images/sprinkles.png") repeat, #d7d0cd;
 	background-size: cover;
@@ -41,6 +38,7 @@ a:link {
 	color: #7c3dc2;
 	font-weight: bold;
 }
+
 a:hover {
 	color: #a160e9;
 }
@@ -58,16 +56,8 @@ hr {
 	background: white;
 	margin-inline: auto;
 }
-/*------- CONTENT BACKGROUND & CONTAINERS -------*/
-#wrapper .footer-bg {
-	/* Added a class just in case to target that bottom strip cleanly */
-	width: 100%;
-	height: 220px;
-	background: url("./images/bg-footer.png") repeat-x;
-	position: absolute;
-	bottom: 0;
-}
 
+/*------- CONTENT BACKGROUND & CONTAINERS -------*/
 #home-content {
 	display: flex;
 	flex-flow: column nowrap;
@@ -80,18 +70,27 @@ hr {
 	width: 100%;
 	max-width: 960px;
 	background: transparent;
-	margin: 80px auto 0; /* Centers horizontally, pushes down 80px from top */
+	margin: 80px auto 0;
 	padding: 6px;
 	position: relative;
 	z-index: 2;
 }
 
 .content {
-	width: 100%;
+	max-width: 100%;
 	background: #d7d0cd url("./images/sprinkles.png") repeat center;
 	background-size: auto;
 	background-position: center;
 	padding: 20px;
+}
+
+#wrapper .footer-bg {
+	/* Added a class just in case to target that bottom strip cleanly */
+	width: 100%;
+	height: 220px;
+	background: url("./images/bg-footer.png") repeat-x;
+	/* position: absolute; */
+	/* bottom: 0; */
 }
 
 /*------- HEADER & NAVBAR -------*/
@@ -222,7 +221,7 @@ hr {
 	gap: 1rem;
 
 	text-align: center; /* Centered instead of right-aligned for better mobile UX */
-	font-size: 11px;
+	font-size: 1.2rem;
 	letter-spacing: 1px; /* min-width: 100%; */
 	color: #fff;
 	background: #242424;
@@ -249,36 +248,40 @@ hr {
 h1,
 h2,
 h3 {
-	font-family: "kobenhavn", serif;
+	font-family: "kelvingrove", serif;
+	font-weight: 600;
 	font-style: normal;
-	font-weight: 700;
-	text-align: center;
+	/* text-align: center; */
 }
 
 h1 {
 	text-transform: uppercase;
-	font-size: 3rem;
-	text-align: center;
+	font-size: 1.6rem;
+	/* text-align: center; */
 	color: rgba(0, 0, 0, 0.8);
 	letter-spacing: -0.9px;
 	margin-top: 2rem;
 	word-wrap: break-word;
 }
+
 h3 {
 	/* font-weight: 300; */
 	color: #7447a6;
 }
+
 #home-header {
 	font-size: 2.5rem;
-	font-variation-settings: "wght" 700;
+	font-variation-settings: "wght" 300;
 	letter-spacing: -0.0625rem;
 	color: #3e250b;
 	text-align: center;
 	margin-bottom: 10px;
 }
 
-h1.page-header {
+.page-header {
+	/* h1 */
 	font-size: 3.5rem;
+	text-align: center;
 }
 
 .page-header.light {
@@ -292,6 +295,7 @@ h1.page-header {
 	text-align: center;
 	min-height: 100vh;
 }
+
 .intro p {
 	text-shadow: 0 0 4px 1px rgba(0, 0, 0, 0.9);
 	max-width: 37ch;
@@ -305,31 +309,12 @@ h1.page-header {
 	color: #44342e;
 }
 
-.card-title {
-	line-height: 2;
-	margin-bottom: 0.5rem;
-}
-.card-subtitle {
-	font-family: "Unna", serif;
-	font-weight: 400;
-	font-style: italic;
-}
-
-.text-bold {
+.text-bold,
+.sold {
 	font-weight: bold;
 }
-.redbold {
+.sold {
 	color: red;
-	font-weight: bold;
-}
-
-/* Your custom visual divider */
-.news-spacing {
-	width: 100%;
-	display: block;
-	height: 2px;
-	margin: 2em 0;
-	background-color: rgba(50, 36, 46, 1);
 }
 
 /*------- IMAGES -------*/
@@ -337,49 +322,124 @@ h1.page-header {
 	border: 8px ridged #3c2951;
 }
 
-.image-border-3px {
-	border-radius: 4px;
-}
-
-/* Updated to use max-width so they shrink on phones but max out at your desired size */
-.image-width-200px {
-	max-width: 200px;
-	width: 100%;
-}
-.image-width-300px {
-	max-width: 300px;
-	width: 100%;
-}
-.image-width-400px {
-	max-width: 400px;
-	width: 100%;
-}
-.image-width-500px {
-	max-width: 500px;
-	width: 100%;
+.horse-img {
+	border-top-left-radius: 8px;
+	border-bottom-left-radius: 8px;
+	height: 490px;
+	max-height: 100%;
+	object-fit: cover;
+	/* box-shadow: 4px 2px 10px rgba(0,0,0,0.6) */
 }
 
 /*------- MODERN SALES LAYOUT (FLEXBOX) -------*/
-.col-md-6 {
+#horse-listings,
+#horse-listings-sold {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(500px, 1fr));
+	width: 100%;
+	gap: 8rem;
+}
+
+/*------- HORSE-LISTINGS -------*/
+
+.card {
+	border-radius: 8px;
+	margin-block: 3.2rem;
+	border: 2px solid rgba(0, 0, 0, 0.3);
+	box-shadow: 4px 6px 8px 1px rgba(0, 0, 0, 0.3);
+}
+
+.grid-col {
 	display: flex;
 	flex-direction: column;
 }
-
-.col-l {
-	justify-content: center;
-	align-items: center;
+/* right column */
+.col-r {
+	padding: 1rem 1rem;
+	/* box-shadow: -10px 0 10px rgba(0,0,0,0.3) */
 }
 
-.horse-cards {
+.card-header {
 	display: flex;
-	flex-flow: row wrap;
+	flex-direction: column;
+	gap: 1rem;
 }
 
-.horse-card {
-	display: flex;
-	background: #efefef;
-	gap: 16px;
+.card-title {
+	font-size: 1.5rem;
+	font-weight: bolder;
 }
+
+.card-subtitle {
+	/* font-family: "Unna", serif; */
+	font-size: 1rem;
+	font-style: italic;
+	font-weight: 600;
+}
+
+.card-body {
+	max-height: 490px;
+	overflow-y: scroll;
+}
+
+.card-footer {
+	display: flex;
+	justify-content: space-between;
+	/* margin-block: 1rem; */
+	padding: 0.5rem 1.2rem;
+}
+
+.card-text {
+	font-family: "Early Sans Variable", sans-serif;
+	font-size: 1.2rem;
+	line-height: 1.5;
+	letter-spacing: 0.1px;
+	text-align: justify;
+	text-justify: inter-word;
+}
+
+small i {
+	display: block;
+	text-align: left;
+	margin: 0;
+	padding: 0;
+	color: rgb(118, 150, 75);
+	font-size: 1.2rem;
+	line-height: 1.4;
+	padding: 10px 0;
+	border-top: 2px solid #aaa;
+	border-bottom: 2px solid #aaa;
+}
+
+/* CARD BUTTONS */
+.card-link,
+.card-link:link {
+	display: flex;
+	flex-direction: column;
+	line-height: 2;
+	padding: 8px 12px;
+	color: rgb(118, 150, 75);
+	text-decoration: none;
+	border: 0 solid transparent;
+	transition: border 0.25s linear;
+}
+
+.card-link:hover,
+.card-link:active {
+	color: black;
+	border-bottom: 2px solid rgba(183, 204, 155, 1);
+}
+
+/* .card-title {
+	line-height: 2;
+	margin-bottom: 0.5rem;
+	text-align: left;
+} */
+/* .card-subtitle {
+	font-family: "Unna", serif;
+	font-weight: 400;
+	font-style: italic;
+} */
 
 .card-image-wrapper {
 	max-width: 300px;
@@ -389,12 +449,6 @@ h1.page-header {
 	padding: 20px;
 }
 
-.card-body {
-	padding-bottom: 20px;
-	max-height: 12.5rem;
-	overflow: scroll;
-}
-
 #news-container .card-body {
 	max-height: none;
 	overflow: visible;
@@ -402,27 +456,22 @@ h1.page-header {
 #news-container .card-body .card-text {
 	background: none;
 }
-.card-text {
-	background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1), #d7d0cd58);
-	line-height: 1.5;
-	font-family: "Early Sans Variable", sans-serif;
-}
 
 /* CARD BUTTONS */
-.card div.card-footer {
+/* .card div.card-footer {
 	padding: 0;
-	display: flex;
-	gap: 0;
-	margin: 0;
-	margin-inline: 16px;
-	justify-content: center;
-	align-items: center;
-	border: 1px solid #7c3dc2;
-}
+	gap: 0; */
+/* margin: 0; */
+/* margin-inline: 16px; */
+/* justify-content: center; */
+/* align-items: center; */
+/* border: 1px solid #7c3dc2; */
+/* } */
 
-.card-footer .card-link {
-	display: block;
-	width: 33%;
+/* .card div.card-footer .card-link { */
+/* display: block; */
+/* width: 33%; */
+/* flex: 1;
 	line-height: 2;
 	font-weight: Bold;
 	font-size: 1.125rem;
@@ -431,15 +480,15 @@ h1.page-header {
 	text-align: center;
 	color: #44342e;
 	border: 1px solid #44342e;
-	border-radius: 0.25rem;
-	/*	flex-grow: 1;*/
-}
+	border-radius: 0.25rem; */
+/*	flex-grow: 1;*/
+/* } */
 
-.card-footer .card-link:hover {
+/* .card-footer .card-link:hover {
 	background: #44342e;
 	color: #d7d0cd;
 	transition: background 0.5s ease;
-}
+} */
 .alert-primary {
 	--bs-alert-color: #20c997;
 	--bs-alert-bg: #ddfff5;
@@ -449,6 +498,7 @@ h1.page-header {
 	flex: 0 0 36%;
 	max-width: 36%;
 }
+
 .horse-details {
 	flex: 1;
 	min-width: 0;
