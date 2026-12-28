@@ -1,4 +1,6 @@
-@import url("https://use.typekit.net/ked4jph.css");
+/* @import url("https://use.typekit.net/ked4jph.css"); */
+@import url("https://use.typekit.net/ftw8epm.css");
+
 :root {
 	font-size: 16px;
 	font-family: "early-sans-variable", sans-serif;
@@ -249,10 +251,9 @@ hr {
 h1,
 h2,
 h3 {
-	font-family: "kelvingrove", serif;
-	font-weight: 600;
+	font-family: "summa", serif;
+	font-weight: 400;
 	font-style: normal;
-	text-align: center;
 }
 
 h1 {
@@ -297,9 +298,9 @@ h1.page-header {
 	max-width: 37ch;
 	line-height: 1.5;
 	font-size: 2.25rem;
-	font-family: "kobenhavn", serif;
+	font-family: trade-gothic-next, sans-serif;
 	font-weight: 400;
-	font-style: italic;
+	font-style: normal;
 	margin-top: -24rem;
 	padding-top: 0;
 	color: #44342e;
@@ -311,7 +312,7 @@ h1.page-header {
 	text-align: left;
 }
 .card-subtitle {
-	font-family: "Unna", serif;
+	font-family: "summa", serif;
 	font-weight: 400;
 	font-style: italic;
 }
@@ -402,16 +403,19 @@ h1.page-header {
 	overflow: scroll;
 }
 
+.card-text {
+	line-height: 1.5;
+	font-family: trade-gothic-next, sans-serif;
+	font-weight: 400;
+	font-style: normal;
+}
+
 #news-container .card-body {
 	max-height: none;
 	overflow: visible;
 }
 #news-container .card-body .card-text {
 	background: none;
-}
-.card-text {
-	line-height: 1.5;
-	font-family: "Early Sans Variable", sans-serif;
 }
 
 /* CARD BUTTONS */
